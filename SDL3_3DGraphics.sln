@@ -1,0 +1,58 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.0.31903.59
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "Starter", "src\Starter.vcxproj", "{4F3FC9A2-1E81-457D-A0BE-50D8355189F1}"
+EndProject
+Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "Framework", "framework\Framework.vcxproj", "{3DB7CD6E-7879-41CB-BD2E-6BC4D022EDC3}"
+EndProject
+Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "doctor", "tools\doctor\doctor.vcxproj", "{621CC510-C718-4BCF-A841-5DD7CABB46E3}"
+EndProject
+Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "Libraries", "tools\libraries\Libraries.vcxproj", "{54105502-E134-473D-9A82-BA521FDA9B99}"
+EndProject
+Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "Setup", "tools\setup\Setup.vcxproj", "{99B213E3-1A56-4930-A20D-8483CD716A23}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Tools", "Tools", "{01D63C37-ADA1-4CBA-8D4D-529759F53556}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Dependencies", "Dependencies", "{F3F90277-4218-42D8-B83D-B5714463D2CD}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|x64 = Debug|x64
+		Release|x64 = Release|x64
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{4F3FC9A2-1E81-457D-A0BE-50D8355189F1}.Debug|x64.ActiveCfg = Debug|x64
+		{4F3FC9A2-1E81-457D-A0BE-50D8355189F1}.Debug|x64.Build.0 = Debug|x64
+		{4F3FC9A2-1E81-457D-A0BE-50D8355189F1}.Release|x64.ActiveCfg = Release|x64
+		{4F3FC9A2-1E81-457D-A0BE-50D8355189F1}.Release|x64.Build.0 = Release|x64
+		{3DB7CD6E-7879-41CB-BD2E-6BC4D022EDC3}.Debug|x64.ActiveCfg = Debug|x64
+		{3DB7CD6E-7879-41CB-BD2E-6BC4D022EDC3}.Debug|x64.Build.0 = Debug|x64
+		{3DB7CD6E-7879-41CB-BD2E-6BC4D022EDC3}.Release|x64.ActiveCfg = Release|x64
+		{3DB7CD6E-7879-41CB-BD2E-6BC4D022EDC3}.Release|x64.Build.0 = Release|x64
+		{621CC510-C718-4BCF-A841-5DD7CABB46E3}.Debug|x64.ActiveCfg = Debug|x64
+		{621CC510-C718-4BCF-A841-5DD7CABB46E3}.Debug|x64.Build.0 = Debug|x64
+		{621CC510-C718-4BCF-A841-5DD7CABB46E3}.Release|x64.ActiveCfg = Release|x64
+		{621CC510-C718-4BCF-A841-5DD7CABB46E3}.Release|x64.Build.0 = Release|x64
+		{54105502-E134-473D-9A82-BA521FDA9B99}.Debug|x64.ActiveCfg = Debug|x64
+		{54105502-E134-473D-9A82-BA521FDA9B99}.Debug|x64.Build.0 = Debug|x64
+		{54105502-E134-473D-9A82-BA521FDA9B99}.Release|x64.ActiveCfg = Release|x64
+		{54105502-E134-473D-9A82-BA521FDA9B99}.Release|x64.Build.0 = Release|x64
+		{99B213E3-1A56-4930-A20D-8483CD716A23}.Debug|x64.ActiveCfg = Debug|x64
+		{99B213E3-1A56-4930-A20D-8483CD716A23}.Debug|x64.Build.0 = Debug|x64
+		{99B213E3-1A56-4930-A20D-8483CD716A23}.Release|x64.ActiveCfg = Release|x64
+		{99B213E3-1A56-4930-A20D-8483CD716A23}.Release|x64.Build.0 = Release|x64
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(NestedProjects) = preSolution
+		{621CC510-C718-4BCF-A841-5DD7CABB46E3} = {01D63C37-ADA1-4CBA-8D4D-529759F53556}
+		{54105502-E134-473D-9A82-BA521FDA9B99} = {F3F90277-4218-42D8-B83D-B5714463D2CD}
+		{99B213E3-1A56-4930-A20D-8483CD716A23} = {F3F90277-4218-42D8-B83D-B5714463D2CD}
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {60034874-1B9B-43BD-954E-04A1D98CF310}
+	EndGlobalSection
+EndGlobal

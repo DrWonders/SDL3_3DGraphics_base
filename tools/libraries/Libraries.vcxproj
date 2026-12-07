@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Libraries.vcxproj
+
+  What it does: compiles the third party libraries that come as source code
+  (Dear ImGui, SPIRV-Cross and SDL_shadercross) into one static library.
+  Their files are downloaded into the external folder by the Setup project.
+
+  Why you are given it: these are other people's libraries, so their
+  warnings are switched off and you never need to change them.
+
+  When you might open it: never.
+-->
+<Project DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup Label="ProjectConfigurations">
+    <ProjectConfiguration Include="Debug|x64">
+      <Configuration>Debug</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="Release|x64">
+      <Configuration>Release</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+  </ItemGroup>
+  <PropertyGroup Label="Globals">
+    <VCProjectVersion>17.0</VCProjectVersion>
+    <ProjectGuid>{54105502-E134-473D-9A82-BA521FDA9B99}</ProjectGuid>
+    <RootNamespace>Libraries</RootNamespace>
+    <WindowsTargetPlatformVersion>10.0</WindowsTargetPlatformVersion>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.Default.props" />
+  <PropertyGroup Label="Configuration">
+    <ConfigurationType>StaticLibrary</ConfigurationType>
+  </PropertyGroup>
+  <Import Project="..\..\tools\build\CourseToolset.props" />
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.props" />
+  <ImportGroup Label="PropertySheets">
+    <Import Project="..\..\tools\build\Course.props" />
+  </ImportGroup>
+  <ItemDefinitionGroup>
+    <ClCompile>
+      <AdditionalIncludeDirectories>$(CourseExternal)SPIRV-Cross;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <!-- shadercross compiles HLSL through DXC, and uses SPIRV-Cross's C
+           interface with these output languages. -->
+      <PreprocessorDefinitions>SDL_SHADERCROSS_DXC;SPIRV_CROSS_C_API_GLSL=1;SPIRV_CROSS_C_API_HLSL=1;SPIRV_CROSS_C_API_MSL=1;SPIRV_CROSS_C_API_REFLECT=1;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <WarningLevel>TurnOffAllWarnings</WarningLevel>
+      <AdditionalOptions>/bigobj %(AdditionalOptions)</AdditionalOptions>
+    </ClCompile>
+  </ItemDefinitionGroup>
+  <ItemGroup>
+    <ClCompile Include="$(CourseExternal)imgui\imgui.cpp" />
+    <ClCompile Include="$(CourseExternal)imgui\imgui_demo.cpp" />
+    <ClCompile Include="$(CourseExternal)imgui\imgui_draw.cpp" />
+    <ClCompile Include="$(CourseExternal)imgui\imgui_tables.cpp" />
+    <ClCompile Include="$(CourseExternal)imgui\imgui_widgets.cpp" />
+    <ClCompile Include="$(CourseExternal)imgui\backends\imgui_impl_sdl3.cpp" />
+    <ClCompile Include="$(CourseExternal)imgui\backends\imgui_impl_sdlgpu3.cpp" />
+    <ClCompile Include="$(CourseExternal)SPIRV-Cross\spirv_cross.cpp" />
+    <ClCompile Include="$(CourseExternal)SPIRV-Cross\spirv_parser.cpp" />
+    <ClCompile Include="$(CourseExternal)SPIRV-Cross\spirv_cross_parsed_ir.cpp" />
+    <ClCompile Include="$(CourseExternal)SPIRV-Cross\spirv_cfg.cpp" />
+    <ClCompile Include="$(CourseExternal)SPIRV-Cross\spirv_glsl.cpp" />
+    <ClCompile Include="$(CourseExternal)SPIRV-Cross\spirv_hlsl.cpp" />
+    <ClCompile Include="$(CourseExternal)SPIRV-Cross\spirv_msl.cpp" />
+    <ClCompile Include="$(CourseExternal)SPIRV-Cross\spirv_reflect.cpp" />
+    <ClCompile Include="$(CourseExternal)SPIRV-Cross\spirv_cross_util.cpp" />
+    <ClCompile Include="$(CourseExternal)SPIRV-Cross\spirv_cross_c.cpp" />
+    <ClCompile Include="$(CourseExternal)SDL_shadercross\src\SDL_shadercross.c" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\..\tools\setup\Setup.vcxproj">
+      <Project>{99B213E3-1A56-4930-A20D-8483CD716A23}</Project>
+    </ProjectReference>
+  </ItemGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
+</Project>

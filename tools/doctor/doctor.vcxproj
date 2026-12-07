@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  doctor.vcxproj
+
+  What it does: builds doctor.exe, which checks your computer can run the
+  course and writes a report you can paste into a help request.
+
+  Why you are given it: see Doctor.h.
+
+  When you might open it: never. To run the doctor, right click doctor in
+  Solution Explorer and choose Set as Startup Project, then press F5.
+-->
+<Project DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup Label="ProjectConfigurations">
+    <ProjectConfiguration Include="Debug|x64">
+      <Configuration>Debug</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="Release|x64">
+      <Configuration>Release</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+  </ItemGroup>
+  <PropertyGroup Label="Globals">
+    <VCProjectVersion>17.0</VCProjectVersion>
+    <ProjectGuid>{621CC510-C718-4BCF-A841-5DD7CABB46E3}</ProjectGuid>
+    <RootNamespace>doctor</RootNamespace>
+    <WindowsTargetPlatformVersion>10.0</WindowsTargetPlatformVersion>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.Default.props" />
+  <PropertyGroup Label="Configuration">
+    <ConfigurationType>Application</ConfigurationType>
+  </PropertyGroup>
+  <Import Project="..\..\tools\build\CourseToolset.props" />
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.props" />
+  <ImportGroup Label="PropertySheets">
+    <Import Project="..\..\tools\build\Course.props" />
+  </ImportGroup>
+  <ItemGroup>
+    <ClCompile Include="Doctor.cpp" />
+    <ClCompile Include="DoctorMain.cpp" />
+    <ClCompile Include="Report.cpp" />
+    <ClCompile Include="TriangleTest.cpp" />
+    <ClCompile Include="WindowsVersion.cpp" />
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="Doctor.h" />
+    <ClInclude Include="Report.h" />
+    <ClInclude Include="TriangleTest.h" />
+    <ClInclude Include="WindowsVersion.h" />
+  </ItemGroup>
+  <ItemGroup>
+    <FxCompile Include="shaders\DeliberatelyBroken.frag.hlsl" />
+    <FxCompile Include="shaders\DoctorTriangle.frag.hlsl" />
+    <FxCompile Include="shaders\DoctorTriangle.vert.hlsl" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\..\tools\setup\Setup.vcxproj">
+      <Project>{99B213E3-1A56-4930-A20D-8483CD716A23}</Project>
+    </ProjectReference>
+    <ProjectReference Include="..\..\tools\libraries\Libraries.vcxproj">
+      <Project>{54105502-E134-473D-9A82-BA521FDA9B99}</Project>
+    </ProjectReference>
+    <ProjectReference Include="..\..\framework\Framework.vcxproj">
+      <Project>{3DB7CD6E-7879-41CB-BD2E-6BC4D022EDC3}</Project>
+    </ProjectReference>
+  </ItemGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
+
+  <!-- Release builds read shaders and assets from next to the executable,
+       so copies go into bin\Debug or bin\Release after every build.
+       Unchanged files are skipped. -->
+  <Target Name="CourseCopyRuntimeFiles" AfterTargets="Build">
+    <ItemGroup>
+      <CourseRuntimeFile Include="$(CourseRoot)tools\doctor\shaders\**\*" />
+    </ItemGroup>
+    <Copy SourceFiles="@(CourseRuntimeFile)" DestinationFiles="@(CourseRuntimeFile->'$(OutDir)tools\doctor\shaders\%(RecursiveDir)%(Filename)%(Extension)')" SkipUnchangedFiles="true" />
+  </Target>
+</Project>

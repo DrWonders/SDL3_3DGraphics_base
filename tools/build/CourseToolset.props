@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  CourseToolset.props
+
+  What it does: picks the compiler version and the Debug or Release runtime
+  for every project in the solution. Each .vcxproj imports it before
+  Visual Studio's own C++ settings, which is where MSBuild needs these.
+
+  Why you are given it: so the same solution opens without a "Retarget
+  projects" prompt in both Visual Studio 2022 and Visual Studio 2026. Each
+  version uses its own compiler toolset: v143 for 2022 (version 17) and v145
+  for 2026 (version 18).
+
+  When you might open it: never.
+-->
+<Project xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <PropertyGroup>
+    <PlatformToolset>v143</PlatformToolset>
+    <PlatformToolset Condition="'$(VisualStudioVersion)' == '18.0'">v145</PlatformToolset>
+    <CharacterSet>Unicode</CharacterSet>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)' == 'Debug'">
+    <UseDebugLibraries>true</UseDebugLibraries>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)' == 'Release'">
+    <UseDebugLibraries>false</UseDebugLibraries>
+  </PropertyGroup>
+</Project>

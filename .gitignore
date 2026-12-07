@@ -1,0 +1,9 @@
+bin/
+obj/
+external/
+.vs/
+*.user
+doctor_report.txt
+
+# ImGui saves window positions here when the program runs.
+imgui.ini

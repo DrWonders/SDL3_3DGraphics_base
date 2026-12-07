@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Course.props
+
+  What it does: the compiler and linker settings shared by every project in
+  the solution: where the libraries' headers and .lib files are, C++20,
+  warnings, and where programs are built. Each .vcxproj imports it.
+
+  Why you are given it: these settings are the same for every project, so
+  they live in one place instead of being repeated (and drifting apart) in
+  each project's property pages. Settings you make in Visual Studio's
+  property pages still work; they go in the .vcxproj and add to these.
+
+  When you might open it: if you wonder where a setting comes from. In
+  Visual Studio, View, Other Windows, Property Manager shows this sheet.
+-->
+<Project xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <PropertyGroup>
+    <!-- The repository's top folder, worked out from where this file is. -->
+    <CourseRoot>$([System.IO.Path]::GetFullPath('$(MSBuildThisFileDirectory)..\..\'))</CourseRoot>
+    <CourseExternal>$(CourseRoot)external\</CourseExternal>
+    <!-- The same folder with forward slashes, for the COURSE_SOURCE_DIR string below. -->
+    <CourseRootForwardSlashes>$(CourseRoot.Replace('\', '/'))</CourseRootForwardSlashes>
+
+    <!-- Programs and their DLLs go in bin\Debug or bin\Release. Everything
+         else the compiler makes goes in obj, out of the way. -->
+    <OutDir>$(CourseRoot)bin\$(Configuration)\</OutDir>
+    <OutDir Condition="'$(ConfigurationType)' == 'StaticLibrary'">$(CourseRoot)obj\$(Configuration)\$(ProjectName)\</OutDir>
+    <IntDir>$(CourseRoot)obj\$(Configuration)\$(ProjectName)\</IntDir>
+  </PropertyGroup>
+
+  <ItemDefinitionGroup>
+    <ClCompile>
+      <AdditionalIncludeDirectories>$(CourseRoot)framework;$(CourseExternal)SDL3\include;$(CourseExternal)SDL_shadercross\include;$(CourseExternal)imgui;$(CourseExternal)imgui\backends;$(CourseExternal)glm;$(CourseExternal)stb;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <!-- SDL_GPU uses a depth range of 0 to 1, like Direct3D. GLM defaults
+           to OpenGL's minus 1 to 1, which would make every projection
+           matrix subtly wrong. Setting it here means no file can forget. -->
+      <PreprocessorDefinitions>GLM_FORCE_DEPTH_ZERO_TO_ONE;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <LanguageStandard>stdcpp20</LanguageStandard>
+      <!-- /permissive- (conformance mode) makes MSVC follow standard C++
+           instead of accepting its own extensions. -->
+      <ConformanceMode>true</ConformanceMode>
+      <WarningLevel>Level4</WarningLevel>
+      <MultiProcessorCompilation>true</MultiProcessorCompilation>
+      <AdditionalOptions>/utf-8 %(AdditionalOptions)</AdditionalOptions>
+    </ClCompile>
+    <Link>
+      <SubSystem>Console</SubSystem>
+      <GenerateDebugInformation>true</GenerateDebugInformation>
+      <AdditionalLibraryDirectories>$(CourseExternal)SDL3\lib\x64;$(CourseExternal)dxc\lib\x64;%(AdditionalLibraryDirectories)</AdditionalLibraryDirectories>
+      <AdditionalDependencies>SDL3.lib;dxcompiler.lib;%(AdditionalDependencies)</AdditionalDependencies>
+    </Link>
+    <!-- Shaders are compiled by the framework while the program runs, not
+         by Visual Studio's own HLSL compiler, so any .hlsl file added to a
+         project is left out of the build. -->
+    <FxCompile>
+      <ExcludedFromBuild>true</ExcludedFromBuild>
+    </FxCompile>
+  </ItemDefinitionGroup>
+
+  <ItemDefinitionGroup Condition="'$(Configuration)' == 'Debug'">
+    <ClCompile>
+      <!-- Debug builds read shaders and assets straight from your source
+           folder, so saving a shader is picked up while the program runs.
+           Release builds read the copies next to the executable instead. -->
+      <PreprocessorDefinitions>_DEBUG;COURSE_SOURCE_DIR="$(CourseRootForwardSlashes)";%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <Optimization>Disabled</Optimization>
+    </ClCompile>
+  </ItemDefinitionGroup>
+
+  <ItemDefinitionGroup Condition="'$(Configuration)' == 'Release'">
+    <ClCompile>
+      <PreprocessorDefinitions>NDEBUG;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <Optimization>MaxSpeed</Optimization>
+      <FunctionLevelLinking>true</FunctionLevelLinking>
+      <IntrinsicFunctions>true</IntrinsicFunctions>
+    </ClCompile>
+    <Link>
+      <EnableCOMDATFolding>true</EnableCOMDATFolding>
+      <OptimizeReferences>true</OptimizeReferences>
+    </Link>
+  </ItemDefinitionGroup>
+</Project>

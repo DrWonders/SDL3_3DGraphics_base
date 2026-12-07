@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Framework.vcxproj
+
+  What it does: builds the framework folder into a static library, shared by
+  Starter and the doctor.
+
+  Why you are given it: see the framework's own files. Each one starts by
+  saying what it does and when in the course you might open it.
+
+  When you might open it: never as a project file. The .cpp and .h files
+  inside it are worth reading.
+-->
+<Project DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup Label="ProjectConfigurations">
+    <ProjectConfiguration Include="Debug|x64">
+      <Configuration>Debug</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="Release|x64">
+      <Configuration>Release</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+  </ItemGroup>
+  <PropertyGroup Label="Globals">
+    <VCProjectVersion>17.0</VCProjectVersion>
+    <ProjectGuid>{3DB7CD6E-7879-41CB-BD2E-6BC4D022EDC3}</ProjectGuid>
+    <RootNamespace>Framework</RootNamespace>
+    <WindowsTargetPlatformVersion>10.0</WindowsTargetPlatformVersion>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.Default.props" />
+  <PropertyGroup Label="Configuration">
+    <ConfigurationType>StaticLibrary</ConfigurationType>
+  </PropertyGroup>
+  <Import Project="..\tools\build\CourseToolset.props" />
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.props" />
+  <ImportGroup Label="PropertySheets">
+    <Import Project="..\tools\build\Course.props" />
+  </ImportGroup>
+  <ItemGroup>
+    <ClCompile Include="AppContext.cpp" />
+    <ClCompile Include="Assets.cpp" />
+    <ClCompile Include="GpuDevice.cpp" />
+    <ClCompile Include="ShaderCompiler.cpp" />
+    <ClCompile Include="ShaderWatcher.cpp" />
+    <ClCompile Include="StbImage.cpp" />
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="AppContext.h" />
+    <ClInclude Include="Assets.h" />
+    <ClInclude Include="Check.h" />
+    <ClInclude Include="Framework.h" />
+    <ClInclude Include="GpuDevice.h" />
+    <ClInclude Include="ShaderCompiler.h" />
+    <ClInclude Include="ShaderWatcher.h" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\tools\setup\Setup.vcxproj">
+      <Project>{99B213E3-1A56-4930-A20D-8483CD716A23}</Project>
+    </ProjectReference>
+    <ProjectReference Include="..\tools\libraries\Libraries.vcxproj">
+      <Project>{54105502-E134-473D-9A82-BA521FDA9B99}</Project>
+    </ProjectReference>
+  </ItemGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
+</Project>
